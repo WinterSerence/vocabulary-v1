@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语单词记忆工具 V1.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>📚 英语单词记忆工具</h1>
+            <p class="subtitle">谐音记忆 · 词根记忆 · 例句学习 · 词汇探索</p>
+        </header>
+
+        <!-- 搜索区域 -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="输入单词或中文意思..." autocomplete="off">
+                <button id="searchBtn" class="search-btn">
+                    <span class="search-icon">🔍</span>
+                    搜索
+                </button>
+            </div>
+            <div class="search-mode">
+                <label class="radio-label">
+                    <input type="radio" name="searchMode" value="word" checked>
+                    <span class="radio-text">按单词搜索</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="searchMode" value="meaning">
+                    <span class="radio-text">按意思搜索</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 单词详情卡片 -->
+            <div id="wordCard" class="word-card hidden">
+                <div class="word-header">
+                    <div class="word-title">
+                        <h2 id="wordText"></h2>
+                        <span id="phonetic" class="phonetic"></span>
+                        <button id="speakBtn" class="speak-btn" title="发音">🔊</button>
+                    </div>
+                    <div class="word-actions">
+                        <button id="favoriteBtn" class="action-btn" title="收藏">⭐</button>
+                        <button id="shareBtn" class="action-btn" title="分享">📤</button>
+                    </div>
+                </div>
+                
+                <div class="word-meaning">
+                    <h3>📖 释义</h3>
+                    <div id="meaningContent"></div>
+                </div>
+
+                <!-- 谐音记忆 -->
+                <div class="memory-section homophone">
+                    <h3>🎤 谐音记忆法</h3>
+                    <div id="homophoneContent" class="memory-content"></div>
+                </div>
+
+                <!-- 词根记忆 -->
+                <div class="memory-section root">
+                    <h3>🧩 词根词缀分析</h3>
+                    <div id="rootContent" class="memory-content"></div>
+                </div>
+
+                <!-- 例句 -->
+                <div class="example-section">
+                    <h3>📝 例句</h3>
+                    <div id="exampleContent"></div>
+                </div>
+
+                <!-- 相关词汇 -->
+                <div class="related-section">
+                    <h3>🔗 相关词汇</h3>
+                    <div id="relatedContent"></div>
+                </div>
+            </div>
+
+            <!-- 按意思搜索结果 -->
+            <div id="meaningResults" class="meaning-results hidden">
+                <h3>🔍 包含该意思的单词</h3>
+                <div id="wordList"></div>
+            </div>
+
+            <!-- 空状态提示 -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📖</div>
+                <h3>开始学习单词</h3>
+                <p>在上方输入框中输入英语单词或中文意思，获取记忆技巧和例句</p>
+                <div class="quick-words">
+                    <span>热门词汇：</span>
+                    <button class="quick-word" data-word="abandon">abandon</button>
+                    <button class="quick-word" data-word="beautiful">beautiful</button>
+                    <button class="quick-word" data-word="remember">remember</button>
+                    <button class="quick-word" data-word="success">success</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 收藏列表 -->
+        <div id="favoritePanel" class="favorite-panel hidden">
+            <div class="panel-header">
+                <h3>⭐ 我的收藏</h3>
+                <button id="closeFavorite" class="close-btn">×</button>
+            </div>
+            <div id="favoriteList"></div>
+        </div>
+
+        <!-- 学习统计 -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <span class="stat-icon">📚</span>
+                <span class="stat-value" id="totalVocab">0</span>
+                <span class="stat-label">词库总量</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🔍</span>
+                <span class="stat-value" id="totalSearches">0</span>
+                <span class="stat-label">搜索次数</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-value" id="totalFavorites">0</span>
+                <span class="stat-label">收藏单词</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🎯</span>
+                <span class="stat-value" id="todaySearches">0</span>
+                <span class="stat-label">今日学习</span>
+            </div>
+        </div>
+
+        <!-- 底部工具栏 -->
+        <div class="toolbar">
+            <button id="showFavorite" class="toolbar-btn">
+                <span>⭐</span>
+                <span>收藏夹</span>
+            </button>
+            <button id="randomWord" class="toolbar-btn">
+                <span>🎲</span>
+                <span>随机单词</span>
+            </button>
+            <button id="quizMode" class="toolbar-btn">
+                <span>❓</span>
+                <span>测验模式</span>
+            </button>
+            <button id="historyBtn" class="toolbar-btn">
+                <span>📋</span>
+                <span>历史记录</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 测验模态框 -->
+    <div id="quizModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎯 单词测验</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="quiz-body">
+                <div class="quiz-progress">
+                    <span id="quizProgress">1/10</span>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p id="quizQuestion"></p>
+                </div>
+                <div id="quizOptions" class="quiz-options"></div>
+                <div id="quizFeedback" class="quiz-feedback hidden"></div>
+                <button id="nextQuiz" class="next-btn hidden">下一题</button>
+            </div>
+            <div class="quiz-result hidden">
+                <h3>测验完成！</h3>
+                <p>正确率：<span id="correctRate"></span></p>
+                <button id="restartQuiz" class="restart-btn">重新测验</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 历史记录模态框 -->
+    <div id="historyModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📋 搜索历史</h3>
+                <button class="close-modal">×</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="vocabulary.js"></script>
+    <script src="vocab_a.js"></script>
+    <script src="vocab_d.js"></script>
+    <script src="vocab_e.js"></script>
+    <script src="vocab_f.js"></script>
+    <script src="vocab_g.js"></script>
+    <script src="vocab_h.js"></script>
+    <script src="vocab_i.js"></script>
+    <script src="vocab_jklmn.js"></script>
+    <script src="vocab_opqr.js"></script>
+    <script src="vocab_st.js"></script>
+    <script src="vocab_uvwxyz.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
